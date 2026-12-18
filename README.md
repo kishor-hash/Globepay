@@ -1,5 +1,8 @@
 
 # 🌍 GlobePay – International Currency Wallet
+## 🌐 Live Demo
+
+Try GlobePay here: https://kixhor.pythonanywhere.com/
 
 GlobePay is a Flask-based international wallet demo application that simulates INR to USD currency conversion using virtual wallet balances.
 
