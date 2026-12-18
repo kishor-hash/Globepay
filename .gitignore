@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+globepay.db
+.env
+check_balance.py
+resetwallet.py

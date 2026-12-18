@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobePay - Payment Receipt</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            padding: 40px 15px;
+            color: #1d2939;
+        }
+
+        .receipt {
+            max-width: 480px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        .logo {
+            color: #087f5b;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .success {
+            text-align: center;
+            color: #087f5b;
+            margin: 25px 0;
+            font-weight: bold;
+        }
+
+        .amount {
+            text-align: center;
+            font-size: 38px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667085;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .item span:first-child {
+            color: #667085;
+        }
+
+        .item span:last-child {
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .transaction-id {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn {
+            border: none;
+            background: #e8f5ef;
+            color: #087f5b;
+            padding: 6px 9px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .back, .print {
+            display: block;
+            text-align: center;
+            padding: 13px;
+            border-radius: 9px;
+            text-decoration: none;
+            margin-top: 15px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .back {
+            background: #087f5b;
+            color: white;
+        }
+
+        .print {
+            background: #e8eef7;
+            color: #263859;
+            border: none;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 12px;
+            color: #98a2b3;
+            margin-top: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .receipt {
+                box-shadow: none;
+            }
+
+            .back, .print, .copy-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="receipt">
+
+        <div class="logo">GlobePay</div>
+
+        <div class="success">✓ PAYMENT SUCCESSFUL</div>
+
+        <div class="amount">
+            ${{ "%.2f"|format(transaction.usd_amount) }}
+        </div>
+
+        <div class="subtitle">USD deducted from your wallet</div>
+
+        <div class="details">
+
+            <div class="item">
+                <span>Transaction ID</span>
+
+                <div class="transaction-id">
+                    <span id="transactionId">{{ transaction.transaction_id }}</span>
+                    <button class="copy-btn" onclick="copyTransactionId()">Copy</button>
+                </div>
+            </div>
+
+            <div class="item">
+                <span>INR Paid</span>
+                <span>₹{{ "%.2f"|format(transaction.inr_amount) }}</span>
+            </div>
+
+            <div class="item">
+                <span>USD Deducted</span>
+                <span>${{ "%.2f"|format(transaction.usd_amount) }}</span>
+            </div>
+
+            <div class="item">
+                <span>Exchange Rate</span>
+                <span>$1 = ₹{{ transaction.exchange_rate }}</span>
+            </div>
+
+            <div class="item">
+                <span>Date & Time</span>
+                <span>{{ transaction.date }}</span>
+            </div>
+
+            <div class="item">
+                <span>Status</span>
+                <span style="color: #087f5b;">{{ transaction.status }}</span>
+            </div>
+
+        </div>
+
+        <button class="print" onclick="window.print()">
+            Print / Save as PDF
+        </button>
+
+        <a href="/" class="back">Back to Wallet</a>
+
+        <div class="note">
+            Virtual demo transaction – No real money involved.
+        </div>
+
+    </div>
+
+    <script>
+        function copyTransactionId() {
+            const transactionId =
+                document.getElementById("transactionId").innerText;
+
+            navigator.clipboard.writeText(transactionId)
+                .then(() => {
+                    alert("Transaction ID copied successfully!");
+                })
+                .catch(() => {
+                    alert("Unable to copy Transaction ID.");
+                });
+        }
+    </script>
+
+</body>
+</html>

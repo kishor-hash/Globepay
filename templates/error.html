@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobePay - Error</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .error-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .error-icon {
+            font-size: 55px;
+            color: #e53935;
+        }
+
+        h2 {
+            color: #263859;
+        }
+
+        p {
+            color: #666;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #263859;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        a:hover {
+            background: #172744;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="error-card">
+
+        <div class="error-icon">✕</div>
+
+        <h2>{{ error_title }}</h2>
+
+        <p>{{ error_message }}</p>
+
+        <a href="/">Back to Wallet</a>
+
+        <p style="font-size: 12px; margin-top: 25px;">
+            GlobePay – Virtual Demo Application
+        </p>
+
+    </div>
+
+</body>
+</html>
